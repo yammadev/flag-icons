@@ -56,11 +56,11 @@
     "node": ">=20.19"
   },
   "devDependencies": {
-    "jsdom": "^25.0.1",
+    "jsdom": "^31.2.0",
     "sass": "^1.106.1",
     "sharp": "^0.35.5",
-    "svgo": "^3.3.5",
-    "typescript": "^5.9.3"
+    "svgo": "^4.1.0",
+    "typescript": "^7.0.2"
   },
   "overrides": {
     "css-what": "^8.1.0"
