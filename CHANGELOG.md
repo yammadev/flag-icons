@@ -14,7 +14,7 @@ Backwards compatible with 3.x: every existing class, file and path keeps working
 - Accessibility guide in the README; the demo now copies the markup with `role="img"` and `aria-label`.
 - Demo: choose between classic and lowercase classes.
 - `CONTRIBUTING.md`, issue templates (flag request, bug report) and a pull request template.
-- Dependabot configuration: monthly grouped updates for npm and GitHub Actions.
+- Dependabot configuration: monthly grouped updates for GitHub Actions, and minor/patch updates for npm (major versions are upgraded by hand, since they can change the SVG output or APIs).
 
 ### Changed
 - CDN instructions use `@yammadev/flag-icons@3` on jsDelivr, which always serves the latest 3.x release.

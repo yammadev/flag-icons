@@ -10,6 +10,12 @@ updates:
     groups:
       dev-dependencies:
         patterns: ["*"]
+        update-types: [minor, patch]
+    # Major versions can change output or APIs (e.g. SVGO, jsdom, TypeScript):
+    # upgrade those by hand, re-running `npm run assets` and the tests.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: chore(deps)
 
