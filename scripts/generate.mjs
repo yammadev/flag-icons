@@ -1,5 +1,6 @@
 // Generates every file derived from flags.json:
-//   sass/_extras.scss, sass/_countries.scss and the "Reference" section of README.md
+//   sass/_extras.scss, sass/_countries.scss, flags.d.ts (TypeScript types)
+//   and the "Reference" section of README.md
 import { readFileSync, writeFileSync } from 'node:fs';
 import { flags, path } from './lib.mjs';
 
@@ -10,6 +11,43 @@ const sassList = (name, list) =>
 
 writeFileSync(path('sass/_extras.scss'), sassList('$flag-icons-extras', flags.extras));
 writeFileSync(path('sass/_countries.scss'), sassList('$flag-icons-countries', flags.countries));
+
+// TypeScript types for flags.json (the package `main`).
+const union = (list) => list.map((f) => `    | '${f.code}'`).join('\n');
+const dts = `// Generated from flags.json by \`npm run generate\`. Do not edit by hand.
+// Types for @yammadev/flag-icons: the flag data in flags.json and its codes.
+
+declare namespace flags {
+  /** Code of a flag that is not a country: continents, EU, World, Pride. */
+  type ExtraCode =
+${union(flags.extras)};
+
+  /** ISO 3166-1 alpha-2 country code, plus subdivisions such as \`GB-ENG\`. */
+  type CountryCode =
+${union(flags.countries)};
+
+  /** Any flag code, as used in the class \`flag-icons CO\`. */
+  type FlagCode = ExtraCode | CountryCode;
+
+  /** Lowercase alias class, as used in \`fi fi-co\`. */
+  type FlagAliasClass = \`fi-\${Lowercase<FlagCode>}\`;
+
+  interface Flag<Code extends FlagCode = FlagCode> {
+    /** Code used in the class name and file names (\`svg/CO.svg\`). */
+    readonly code: Code;
+    /** English name. */
+    readonly name: string;
+  }
+}
+
+declare const flags: {
+  readonly extras: readonly flags.Flag<flags.ExtraCode>[];
+  readonly countries: readonly flags.Flag<flags.CountryCode>[];
+};
+
+export = flags;
+`;
+writeFileSync(path('flags.d.ts'), dts);
 
 // README reference tables, between the markers.
 const table = (list) =>

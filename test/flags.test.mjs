@@ -46,7 +46,8 @@ test('css is up to date with the Sass sources (run `npm run build`)', () => {
 
 test('every flag has a class pointing to an existing svg', () => {
   for (const code of codes) {
-    const rule = new RegExp(`\\.flag-icons\\.${code} \\{\\s*background-image: url\\("\\.\\./svg/${code}\\.svg"\\);`);
+    const alias = code.toLowerCase();
+    const rule = new RegExp(`\\.flag-icons\\.${code}, \\.fi-${alias} \\{\\s*background-image: url\\("\\.\\./svg/${code}\\.svg"\\);`);
     assert.match(css, rule, code);
   }
 });
@@ -91,17 +92,41 @@ test('3.0.0 README size overrides still apply', () => {
   assert.equal(s.width, '2.66667em');
 });
 
+// --- Lowercase alias (3.2) --------------------------------------------------
+
+test('alias markup renders exactly like the classic markup', () => {
+  const dom = new JSDOM(`<style>${domCss}</style>
+    <i id="classic" class="flag-icons CO"></i>
+    <i id="alias" class="fi fi-co"></i>
+    <i id="sq" class="fi square fill fi-gb-eng"></i>`);
+  const { document, getComputedStyle } = dom.window;
+  const style = (id) => getComputedStyle(document.getElementById(id));
+  for (const prop of ['width', 'height', 'display', 'backgroundImage', 'backgroundSize'])
+    assert.equal(style('alias')[prop], style('classic')[prop], prop);
+  assert.equal(style('sq').width, '1em');
+  assert.equal(style('sq').backgroundSize, 'cover');
+  assert.match(style('sq').backgroundImage, /GB-ENG\.svg/);
+});
+
 // --- Sass APIs -------------------------------------------------------------
 
-test('Sass @use with() configures path, subset and class', () => {
+test('Sass @use with() configures path, subset, class and alias', () => {
   const out = compile(`@use "sass/flag-icons" with (
     $flag-icons-path: "/img/flags",
     $flag-icons-flags: ("CO", "MX"),
-    $flag-icons-class: "fi"
+    $flag-icons-class: "flag",
+    $flag-icons-alias: "f"
   );`);
-  assert.match(out, /\.fi\.CO \{\s*background-image: url\("\/img\/flags\/CO\.svg"\)/);
-  assert.match(out, /\.fi\.MX/);
-  assert.doesNotMatch(out, /\.fi\.ES/);
+  assert.match(out, /\.flag\.CO, \.f-co \{\s*background-image: url\("\/img\/flags\/CO\.svg"\)/);
+  assert.match(out, /\.flag\.MX, \.f-mx/);
+  assert.doesNotMatch(out, /\.flag\.ES/);
+});
+
+test('Sass $flag-icons-alias: false leaves the alias out (3.1 output)', () => {
+  const out = compile(`@use "sass/flag-icons" with ($flag-icons-alias: false);`);
+  assert.match(out, /^\.flag-icons \{/m);
+  assert.match(out, /\.flag-icons\.CO \{/);
+  assert.doesNotMatch(out, /\.fi\b|fi-co/);
 });
 
 test('legacy Sass @import with global overrides still works', () => {
@@ -109,7 +134,7 @@ test('legacy Sass @import with global overrides still works', () => {
     `$flag-icons-path: "/legacy";\n$flag-icons-flags: ("JP");\n@import "sass/flag-icons";`,
     { loadPaths: [path()], silenceDeprecations: ['import'] },
   ).css;
-  assert.match(out, /\.flag-icons\.JP \{\s*background-image: url\("\/legacy\/JP\.svg"\)/);
+  assert.match(out, /\.flag-icons\.JP, \.fi-jp \{\s*background-image: url\("\/legacy\/JP\.svg"\)/);
   assert.doesNotMatch(out, /\.flag-icons\.CO/);
 });
 

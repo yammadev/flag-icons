@@ -20,5 +20,5 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Generated files are committed
-        run: git diff --exit-code -- css sass README.md
+        run: git diff --exit-code -- css sass flags.d.ts README.md
       - run: npm test

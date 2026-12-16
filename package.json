@@ -1,8 +1,9 @@
 {
   "name": "@yammadev/flag-icons",
-  "version": "3.1.2",
+  "version": "3.2.0",
   "description": "A beautiful svg + png + sass + css collection of 264 flags.",
   "main": "flags.json",
+  "types": "flags.d.ts",
   "style": "css/flag-icons.css",
   "sass": "sass/flag-icons.scss",
   "files": [
@@ -10,7 +11,8 @@
     "png",
     "sass",
     "svg",
-    "flags.json"
+    "flags.json",
+    "flags.d.ts"
   ],
   "scripts": {
     "generate": "node scripts/generate.mjs",
@@ -26,19 +28,20 @@
     "url": "git+https://github.com/yammadev/flag-icons.git"
   },
   "keywords": [
-    "flags",
-    "flag-icons",
     "countries",
+    "css",
+    "fi",
+    "flag-icons",
+    "flags",
+    "icons",
     "iso-3166",
-    "svg",
     "png",
     "sass",
-    "css",
-    "icons"
+    "svg",
+    "typescript"
   ],
   "author": {
-    "name": "Yefferson Marín",
-    "email": "yefferson.marin@gmail.com",
+    "name": "yammadev",
     "url": "https://github.com/yammadev"
   },
   "license": "MIT",
@@ -56,7 +59,8 @@
     "jsdom": "^25.0.1",
     "sass": "^1.106.1",
     "sharp": "^0.35.5",
-    "svgo": "^3.3.5"
+    "svgo": "^3.3.5",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "css-what": "^8.1.0"

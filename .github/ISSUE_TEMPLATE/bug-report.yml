@@ -1,0 +1,38 @@
+name: Report a bug
+description: Something doesn't display or build as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead? Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: markup
+    attributes:
+      label: Markup or code
+      description: The HTML, CSS or Sass you used.
+      render: html
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you load flag-icons?
+      options:
+        - CDN (jsDelivr)
+        - npm
+        - Downloaded files
+        - Sass
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 3.2.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 130 on Windows 11

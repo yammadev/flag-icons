@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## [3.2.0] - 2026-12-16
+
+Backwards compatible with 3.x: every existing class, file and path keeps working.
+
+### Added
+- Lowercase alias classes: `<i class="fi fi-co"></i>` is the same as `<i class="flag-icons CO"></i>`, and works with `square` and `fill`. Configurable with the new Sass variable `$flag-icons-alias` (`false` leaves them out).
+- TypeScript types (`flags.d.ts`): `FlagCode`, `CountryCode`, `ExtraCode`, `FlagAliasClass` and `Flag`, generated from `flags.json` and tested with `bundler`, `node16`/`nodenext` and CommonJS settings.
+- Accessibility guide in the README; the demo now copies the markup with `role="img"` and `aria-label`.
+- Demo: choose between classic and lowercase classes.
+- `CONTRIBUTING.md`, issue templates (flag request, bug report) and a pull request template.
+- Dependabot configuration: monthly grouped updates for npm and GitHub Actions.
+
+### Changed
+- CDN instructions use `@yammadev/flag-icons@3` on jsDelivr, which always serves the latest 3.x release.
+- Credits use the `yammadev` name in the README, LICENSE, CSS banner and package metadata.
+- The release workflow pins npm to major version 12 instead of `latest`.
+- The compiled CSS is about 2 KB larger because of the alias classes.
+
 ## [3.1.2] - 2026-12-15
 
 Development tooling only: the published CSS, SVG and PNG files are unchanged.
@@ -91,6 +109,7 @@ Fully backwards compatible with 3.0.0: same files, paths and classes.
 ### Added
 - `svg` flags, `sass` boilerplate and `css` libraries.
 
+[3.2.0]: https://github.com/yammadev/flag-icons/compare/v3.1.2...v3.2.0
 [3.1.2]: https://github.com/yammadev/flag-icons/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/yammadev/flag-icons/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/yammadev/flag-icons/compare/v3.0.0...v3.1.0

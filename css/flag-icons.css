@@ -1,11 +1,11 @@
 @charset "UTF-8";
 /*!
- * @yammadev/flag-icons v3.1.2
+ * @yammadev/flag-icons v3.2.0
  * A beautiful svg + png + sass + css collection of 264 flags.
  * https://yammadev.github.io/flag-icons/
- * (c) Yefferson Marín · MIT License · Flag artwork based on FlagKit (MIT)
+ * (c) yammadev · MIT License · Flag artwork based on FlagKit (MIT)
  */
-.flag-icons {
+.flag-icons, .fi {
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -15,805 +15,1069 @@
   height: 1em;
   width: 1.3333333333em;
 }
-.flag-icons.square {
+.flag-icons.square, .fi.square {
   width: 1em;
 }
-.flag-icons.fill {
+.flag-icons.fill, .fi.fill {
   background-size: cover;
 }
-.flag-icons::before {
+.flag-icons::before, .fi::before {
   content: "\00a0";
 }
-.flag-icons.CAF {
+
+.flag-icons.CAF, .fi-caf {
   background-image: url("../svg/CAF.svg");
 }
-.flag-icons.CAS {
+
+.flag-icons.CAS, .fi-cas {
   background-image: url("../svg/CAS.svg");
 }
-.flag-icons.CNA {
+
+.flag-icons.CNA, .fi-cna {
   background-image: url("../svg/CNA.svg");
 }
-.flag-icons.COC {
+
+.flag-icons.COC, .fi-coc {
   background-image: url("../svg/COC.svg");
 }
-.flag-icons.CSA {
+
+.flag-icons.CSA, .fi-csa {
   background-image: url("../svg/CSA.svg");
 }
-.flag-icons.EU {
+
+.flag-icons.EU, .fi-eu {
   background-image: url("../svg/EU.svg");
 }
-.flag-icons.WW {
+
+.flag-icons.WW, .fi-ww {
   background-image: url("../svg/WW.svg");
 }
-.flag-icons.LGBT {
+
+.flag-icons.LGBT, .fi-lgbt {
   background-image: url("../svg/LGBT.svg");
 }
-.flag-icons.AD {
+
+.flag-icons.AD, .fi-ad {
   background-image: url("../svg/AD.svg");
 }
-.flag-icons.AE {
+
+.flag-icons.AE, .fi-ae {
   background-image: url("../svg/AE.svg");
 }
-.flag-icons.AF {
+
+.flag-icons.AF, .fi-af {
   background-image: url("../svg/AF.svg");
 }
-.flag-icons.AG {
+
+.flag-icons.AG, .fi-ag {
   background-image: url("../svg/AG.svg");
 }
-.flag-icons.AI {
+
+.flag-icons.AI, .fi-ai {
   background-image: url("../svg/AI.svg");
 }
-.flag-icons.AL {
+
+.flag-icons.AL, .fi-al {
   background-image: url("../svg/AL.svg");
 }
-.flag-icons.AM {
+
+.flag-icons.AM, .fi-am {
   background-image: url("../svg/AM.svg");
 }
-.flag-icons.AO {
+
+.flag-icons.AO, .fi-ao {
   background-image: url("../svg/AO.svg");
 }
-.flag-icons.AQ {
+
+.flag-icons.AQ, .fi-aq {
   background-image: url("../svg/AQ.svg");
 }
-.flag-icons.AR {
+
+.flag-icons.AR, .fi-ar {
   background-image: url("../svg/AR.svg");
 }
-.flag-icons.AS {
+
+.flag-icons.AS, .fi-as {
   background-image: url("../svg/AS.svg");
 }
-.flag-icons.AT {
+
+.flag-icons.AT, .fi-at {
   background-image: url("../svg/AT.svg");
 }
-.flag-icons.AU {
+
+.flag-icons.AU, .fi-au {
   background-image: url("../svg/AU.svg");
 }
-.flag-icons.AW {
+
+.flag-icons.AW, .fi-aw {
   background-image: url("../svg/AW.svg");
 }
-.flag-icons.AX {
+
+.flag-icons.AX, .fi-ax {
   background-image: url("../svg/AX.svg");
 }
-.flag-icons.AZ {
+
+.flag-icons.AZ, .fi-az {
   background-image: url("../svg/AZ.svg");
 }
-.flag-icons.BA {
+
+.flag-icons.BA, .fi-ba {
   background-image: url("../svg/BA.svg");
 }
-.flag-icons.BB {
+
+.flag-icons.BB, .fi-bb {
   background-image: url("../svg/BB.svg");
 }
-.flag-icons.BD {
+
+.flag-icons.BD, .fi-bd {
   background-image: url("../svg/BD.svg");
 }
-.flag-icons.BE {
+
+.flag-icons.BE, .fi-be {
   background-image: url("../svg/BE.svg");
 }
-.flag-icons.BF {
+
+.flag-icons.BF, .fi-bf {
   background-image: url("../svg/BF.svg");
 }
-.flag-icons.BG {
+
+.flag-icons.BG, .fi-bg {
   background-image: url("../svg/BG.svg");
 }
-.flag-icons.BH {
+
+.flag-icons.BH, .fi-bh {
   background-image: url("../svg/BH.svg");
 }
-.flag-icons.BI {
+
+.flag-icons.BI, .fi-bi {
   background-image: url("../svg/BI.svg");
 }
-.flag-icons.BJ {
+
+.flag-icons.BJ, .fi-bj {
   background-image: url("../svg/BJ.svg");
 }
-.flag-icons.BL {
+
+.flag-icons.BL, .fi-bl {
   background-image: url("../svg/BL.svg");
 }
-.flag-icons.BM {
+
+.flag-icons.BM, .fi-bm {
   background-image: url("../svg/BM.svg");
 }
-.flag-icons.BN {
+
+.flag-icons.BN, .fi-bn {
   background-image: url("../svg/BN.svg");
 }
-.flag-icons.BO {
+
+.flag-icons.BO, .fi-bo {
   background-image: url("../svg/BO.svg");
 }
-.flag-icons.BQ {
+
+.flag-icons.BQ, .fi-bq {
   background-image: url("../svg/BQ.svg");
 }
-.flag-icons.BR {
+
+.flag-icons.BR, .fi-br {
   background-image: url("../svg/BR.svg");
 }
-.flag-icons.BS {
+
+.flag-icons.BS, .fi-bs {
   background-image: url("../svg/BS.svg");
 }
-.flag-icons.BT {
+
+.flag-icons.BT, .fi-bt {
   background-image: url("../svg/BT.svg");
 }
-.flag-icons.BV {
+
+.flag-icons.BV, .fi-bv {
   background-image: url("../svg/BV.svg");
 }
-.flag-icons.BW {
+
+.flag-icons.BW, .fi-bw {
   background-image: url("../svg/BW.svg");
 }
-.flag-icons.BY {
+
+.flag-icons.BY, .fi-by {
   background-image: url("../svg/BY.svg");
 }
-.flag-icons.BZ {
+
+.flag-icons.BZ, .fi-bz {
   background-image: url("../svg/BZ.svg");
 }
-.flag-icons.CA {
+
+.flag-icons.CA, .fi-ca {
   background-image: url("../svg/CA.svg");
 }
-.flag-icons.CC {
+
+.flag-icons.CC, .fi-cc {
   background-image: url("../svg/CC.svg");
 }
-.flag-icons.CD {
+
+.flag-icons.CD, .fi-cd {
   background-image: url("../svg/CD.svg");
 }
-.flag-icons.CF {
+
+.flag-icons.CF, .fi-cf {
   background-image: url("../svg/CF.svg");
 }
-.flag-icons.CG {
+
+.flag-icons.CG, .fi-cg {
   background-image: url("../svg/CG.svg");
 }
-.flag-icons.CH {
+
+.flag-icons.CH, .fi-ch {
   background-image: url("../svg/CH.svg");
 }
-.flag-icons.CI {
+
+.flag-icons.CI, .fi-ci {
   background-image: url("../svg/CI.svg");
 }
-.flag-icons.CK {
+
+.flag-icons.CK, .fi-ck {
   background-image: url("../svg/CK.svg");
 }
-.flag-icons.CL {
+
+.flag-icons.CL, .fi-cl {
   background-image: url("../svg/CL.svg");
 }
-.flag-icons.CM {
+
+.flag-icons.CM, .fi-cm {
   background-image: url("../svg/CM.svg");
 }
-.flag-icons.CN {
+
+.flag-icons.CN, .fi-cn {
   background-image: url("../svg/CN.svg");
 }
-.flag-icons.CO {
+
+.flag-icons.CO, .fi-co {
   background-image: url("../svg/CO.svg");
 }
-.flag-icons.CR {
+
+.flag-icons.CR, .fi-cr {
   background-image: url("../svg/CR.svg");
 }
-.flag-icons.CU {
+
+.flag-icons.CU, .fi-cu {
   background-image: url("../svg/CU.svg");
 }
-.flag-icons.CV {
+
+.flag-icons.CV, .fi-cv {
   background-image: url("../svg/CV.svg");
 }
-.flag-icons.CW {
+
+.flag-icons.CW, .fi-cw {
   background-image: url("../svg/CW.svg");
 }
-.flag-icons.CX {
+
+.flag-icons.CX, .fi-cx {
   background-image: url("../svg/CX.svg");
 }
-.flag-icons.CY {
+
+.flag-icons.CY, .fi-cy {
   background-image: url("../svg/CY.svg");
 }
-.flag-icons.CZ {
+
+.flag-icons.CZ, .fi-cz {
   background-image: url("../svg/CZ.svg");
 }
-.flag-icons.DE {
+
+.flag-icons.DE, .fi-de {
   background-image: url("../svg/DE.svg");
 }
-.flag-icons.DJ {
+
+.flag-icons.DJ, .fi-dj {
   background-image: url("../svg/DJ.svg");
 }
-.flag-icons.DK {
+
+.flag-icons.DK, .fi-dk {
   background-image: url("../svg/DK.svg");
 }
-.flag-icons.DM {
+
+.flag-icons.DM, .fi-dm {
   background-image: url("../svg/DM.svg");
 }
-.flag-icons.DO {
+
+.flag-icons.DO, .fi-do {
   background-image: url("../svg/DO.svg");
 }
-.flag-icons.DZ {
+
+.flag-icons.DZ, .fi-dz {
   background-image: url("../svg/DZ.svg");
 }
-.flag-icons.EC {
+
+.flag-icons.EC, .fi-ec {
   background-image: url("../svg/EC.svg");
 }
-.flag-icons.EE {
+
+.flag-icons.EE, .fi-ee {
   background-image: url("../svg/EE.svg");
 }
-.flag-icons.EG {
+
+.flag-icons.EG, .fi-eg {
   background-image: url("../svg/EG.svg");
 }
-.flag-icons.EH {
+
+.flag-icons.EH, .fi-eh {
   background-image: url("../svg/EH.svg");
 }
-.flag-icons.ER {
+
+.flag-icons.ER, .fi-er {
   background-image: url("../svg/ER.svg");
 }
-.flag-icons.ES {
+
+.flag-icons.ES, .fi-es {
   background-image: url("../svg/ES.svg");
 }
-.flag-icons.ET {
+
+.flag-icons.ET, .fi-et {
   background-image: url("../svg/ET.svg");
 }
-.flag-icons.FI {
+
+.flag-icons.FI, .fi-fi {
   background-image: url("../svg/FI.svg");
 }
-.flag-icons.FJ {
+
+.flag-icons.FJ, .fi-fj {
   background-image: url("../svg/FJ.svg");
 }
-.flag-icons.FK {
+
+.flag-icons.FK, .fi-fk {
   background-image: url("../svg/FK.svg");
 }
-.flag-icons.FM {
+
+.flag-icons.FM, .fi-fm {
   background-image: url("../svg/FM.svg");
 }
-.flag-icons.FO {
+
+.flag-icons.FO, .fi-fo {
   background-image: url("../svg/FO.svg");
 }
-.flag-icons.FR {
+
+.flag-icons.FR, .fi-fr {
   background-image: url("../svg/FR.svg");
 }
-.flag-icons.GA {
+
+.flag-icons.GA, .fi-ga {
   background-image: url("../svg/GA.svg");
 }
-.flag-icons.GB {
+
+.flag-icons.GB, .fi-gb {
   background-image: url("../svg/GB.svg");
 }
-.flag-icons.GB-ENG {
+
+.flag-icons.GB-ENG, .fi-gb-eng {
   background-image: url("../svg/GB-ENG.svg");
 }
-.flag-icons.GB-NIR {
+
+.flag-icons.GB-NIR, .fi-gb-nir {
   background-image: url("../svg/GB-NIR.svg");
 }
-.flag-icons.GB-SCT {
+
+.flag-icons.GB-SCT, .fi-gb-sct {
   background-image: url("../svg/GB-SCT.svg");
 }
-.flag-icons.GB-WLS {
+
+.flag-icons.GB-WLS, .fi-gb-wls {
   background-image: url("../svg/GB-WLS.svg");
 }
-.flag-icons.GB-ZET {
+
+.flag-icons.GB-ZET, .fi-gb-zet {
   background-image: url("../svg/GB-ZET.svg");
 }
-.flag-icons.GD {
+
+.flag-icons.GD, .fi-gd {
   background-image: url("../svg/GD.svg");
 }
-.flag-icons.GE {
+
+.flag-icons.GE, .fi-ge {
   background-image: url("../svg/GE.svg");
 }
-.flag-icons.GF {
+
+.flag-icons.GF, .fi-gf {
   background-image: url("../svg/GF.svg");
 }
-.flag-icons.GG {
+
+.flag-icons.GG, .fi-gg {
   background-image: url("../svg/GG.svg");
 }
-.flag-icons.GH {
+
+.flag-icons.GH, .fi-gh {
   background-image: url("../svg/GH.svg");
 }
-.flag-icons.GI {
+
+.flag-icons.GI, .fi-gi {
   background-image: url("../svg/GI.svg");
 }
-.flag-icons.GL {
+
+.flag-icons.GL, .fi-gl {
   background-image: url("../svg/GL.svg");
 }
-.flag-icons.GM {
+
+.flag-icons.GM, .fi-gm {
   background-image: url("../svg/GM.svg");
 }
-.flag-icons.GN {
+
+.flag-icons.GN, .fi-gn {
   background-image: url("../svg/GN.svg");
 }
-.flag-icons.GP {
+
+.flag-icons.GP, .fi-gp {
   background-image: url("../svg/GP.svg");
 }
-.flag-icons.GQ {
+
+.flag-icons.GQ, .fi-gq {
   background-image: url("../svg/GQ.svg");
 }
-.flag-icons.GR {
+
+.flag-icons.GR, .fi-gr {
   background-image: url("../svg/GR.svg");
 }
-.flag-icons.GS {
+
+.flag-icons.GS, .fi-gs {
   background-image: url("../svg/GS.svg");
 }
-.flag-icons.GT {
+
+.flag-icons.GT, .fi-gt {
   background-image: url("../svg/GT.svg");
 }
-.flag-icons.GU {
+
+.flag-icons.GU, .fi-gu {
   background-image: url("../svg/GU.svg");
 }
-.flag-icons.GW {
+
+.flag-icons.GW, .fi-gw {
   background-image: url("../svg/GW.svg");
 }
-.flag-icons.GY {
+
+.flag-icons.GY, .fi-gy {
   background-image: url("../svg/GY.svg");
 }
-.flag-icons.HK {
+
+.flag-icons.HK, .fi-hk {
   background-image: url("../svg/HK.svg");
 }
-.flag-icons.HM {
+
+.flag-icons.HM, .fi-hm {
   background-image: url("../svg/HM.svg");
 }
-.flag-icons.HN {
+
+.flag-icons.HN, .fi-hn {
   background-image: url("../svg/HN.svg");
 }
-.flag-icons.HR {
+
+.flag-icons.HR, .fi-hr {
   background-image: url("../svg/HR.svg");
 }
-.flag-icons.HT {
+
+.flag-icons.HT, .fi-ht {
   background-image: url("../svg/HT.svg");
 }
-.flag-icons.HU {
+
+.flag-icons.HU, .fi-hu {
   background-image: url("../svg/HU.svg");
 }
-.flag-icons.ID {
+
+.flag-icons.ID, .fi-id {
   background-image: url("../svg/ID.svg");
 }
-.flag-icons.IE {
+
+.flag-icons.IE, .fi-ie {
   background-image: url("../svg/IE.svg");
 }
-.flag-icons.IL {
+
+.flag-icons.IL, .fi-il {
   background-image: url("../svg/IL.svg");
 }
-.flag-icons.IM {
+
+.flag-icons.IM, .fi-im {
   background-image: url("../svg/IM.svg");
 }
-.flag-icons.IN {
+
+.flag-icons.IN, .fi-in {
   background-image: url("../svg/IN.svg");
 }
-.flag-icons.IO {
+
+.flag-icons.IO, .fi-io {
   background-image: url("../svg/IO.svg");
 }
-.flag-icons.IQ {
+
+.flag-icons.IQ, .fi-iq {
   background-image: url("../svg/IQ.svg");
 }
-.flag-icons.IR {
+
+.flag-icons.IR, .fi-ir {
   background-image: url("../svg/IR.svg");
 }
-.flag-icons.IS {
+
+.flag-icons.IS, .fi-is {
   background-image: url("../svg/IS.svg");
 }
-.flag-icons.IT {
+
+.flag-icons.IT, .fi-it {
   background-image: url("../svg/IT.svg");
 }
-.flag-icons.JE {
+
+.flag-icons.JE, .fi-je {
   background-image: url("../svg/JE.svg");
 }
-.flag-icons.JM {
+
+.flag-icons.JM, .fi-jm {
   background-image: url("../svg/JM.svg");
 }
-.flag-icons.JO {
+
+.flag-icons.JO, .fi-jo {
   background-image: url("../svg/JO.svg");
 }
-.flag-icons.JP {
+
+.flag-icons.JP, .fi-jp {
   background-image: url("../svg/JP.svg");
 }
-.flag-icons.KE {
+
+.flag-icons.KE, .fi-ke {
   background-image: url("../svg/KE.svg");
 }
-.flag-icons.KG {
+
+.flag-icons.KG, .fi-kg {
   background-image: url("../svg/KG.svg");
 }
-.flag-icons.KH {
+
+.flag-icons.KH, .fi-kh {
   background-image: url("../svg/KH.svg");
 }
-.flag-icons.KI {
+
+.flag-icons.KI, .fi-ki {
   background-image: url("../svg/KI.svg");
 }
-.flag-icons.KM {
+
+.flag-icons.KM, .fi-km {
   background-image: url("../svg/KM.svg");
 }
-.flag-icons.KN {
+
+.flag-icons.KN, .fi-kn {
   background-image: url("../svg/KN.svg");
 }
-.flag-icons.KP {
+
+.flag-icons.KP, .fi-kp {
   background-image: url("../svg/KP.svg");
 }
-.flag-icons.KR {
+
+.flag-icons.KR, .fi-kr {
   background-image: url("../svg/KR.svg");
 }
-.flag-icons.KW {
+
+.flag-icons.KW, .fi-kw {
   background-image: url("../svg/KW.svg");
 }
-.flag-icons.KY {
+
+.flag-icons.KY, .fi-ky {
   background-image: url("../svg/KY.svg");
 }
-.flag-icons.KZ {
+
+.flag-icons.KZ, .fi-kz {
   background-image: url("../svg/KZ.svg");
 }
-.flag-icons.LA {
+
+.flag-icons.LA, .fi-la {
   background-image: url("../svg/LA.svg");
 }
-.flag-icons.LB {
+
+.flag-icons.LB, .fi-lb {
   background-image: url("../svg/LB.svg");
 }
-.flag-icons.LC {
+
+.flag-icons.LC, .fi-lc {
   background-image: url("../svg/LC.svg");
 }
-.flag-icons.LI {
+
+.flag-icons.LI, .fi-li {
   background-image: url("../svg/LI.svg");
 }
-.flag-icons.LK {
+
+.flag-icons.LK, .fi-lk {
   background-image: url("../svg/LK.svg");
 }
-.flag-icons.LR {
+
+.flag-icons.LR, .fi-lr {
   background-image: url("../svg/LR.svg");
 }
-.flag-icons.LS {
+
+.flag-icons.LS, .fi-ls {
   background-image: url("../svg/LS.svg");
 }
-.flag-icons.LT {
+
+.flag-icons.LT, .fi-lt {
   background-image: url("../svg/LT.svg");
 }
-.flag-icons.LU {
+
+.flag-icons.LU, .fi-lu {
   background-image: url("../svg/LU.svg");
 }
-.flag-icons.LV {
+
+.flag-icons.LV, .fi-lv {
   background-image: url("../svg/LV.svg");
 }
-.flag-icons.LY {
+
+.flag-icons.LY, .fi-ly {
   background-image: url("../svg/LY.svg");
 }
-.flag-icons.MA {
+
+.flag-icons.MA, .fi-ma {
   background-image: url("../svg/MA.svg");
 }
-.flag-icons.MC {
+
+.flag-icons.MC, .fi-mc {
   background-image: url("../svg/MC.svg");
 }
-.flag-icons.MD {
+
+.flag-icons.MD, .fi-md {
   background-image: url("../svg/MD.svg");
 }
-.flag-icons.ME {
+
+.flag-icons.ME, .fi-me {
   background-image: url("../svg/ME.svg");
 }
-.flag-icons.MF {
+
+.flag-icons.MF, .fi-mf {
   background-image: url("../svg/MF.svg");
 }
-.flag-icons.MG {
+
+.flag-icons.MG, .fi-mg {
   background-image: url("../svg/MG.svg");
 }
-.flag-icons.MH {
+
+.flag-icons.MH, .fi-mh {
   background-image: url("../svg/MH.svg");
 }
-.flag-icons.MK {
+
+.flag-icons.MK, .fi-mk {
   background-image: url("../svg/MK.svg");
 }
-.flag-icons.ML {
+
+.flag-icons.ML, .fi-ml {
   background-image: url("../svg/ML.svg");
 }
-.flag-icons.MM {
+
+.flag-icons.MM, .fi-mm {
   background-image: url("../svg/MM.svg");
 }
-.flag-icons.MN {
+
+.flag-icons.MN, .fi-mn {
   background-image: url("../svg/MN.svg");
 }
-.flag-icons.MO {
+
+.flag-icons.MO, .fi-mo {
   background-image: url("../svg/MO.svg");
 }
-.flag-icons.MP {
+
+.flag-icons.MP, .fi-mp {
   background-image: url("../svg/MP.svg");
 }
-.flag-icons.MQ {
+
+.flag-icons.MQ, .fi-mq {
   background-image: url("../svg/MQ.svg");
 }
-.flag-icons.MR {
+
+.flag-icons.MR, .fi-mr {
   background-image: url("../svg/MR.svg");
 }
-.flag-icons.MS {
+
+.flag-icons.MS, .fi-ms {
   background-image: url("../svg/MS.svg");
 }
-.flag-icons.MT {
+
+.flag-icons.MT, .fi-mt {
   background-image: url("../svg/MT.svg");
 }
-.flag-icons.MU {
+
+.flag-icons.MU, .fi-mu {
   background-image: url("../svg/MU.svg");
 }
-.flag-icons.MV {
+
+.flag-icons.MV, .fi-mv {
   background-image: url("../svg/MV.svg");
 }
-.flag-icons.MW {
+
+.flag-icons.MW, .fi-mw {
   background-image: url("../svg/MW.svg");
 }
-.flag-icons.MX {
+
+.flag-icons.MX, .fi-mx {
   background-image: url("../svg/MX.svg");
 }
-.flag-icons.MY {
+
+.flag-icons.MY, .fi-my {
   background-image: url("../svg/MY.svg");
 }
-.flag-icons.MZ {
+
+.flag-icons.MZ, .fi-mz {
   background-image: url("../svg/MZ.svg");
 }
-.flag-icons.NA {
+
+.flag-icons.NA, .fi-na {
   background-image: url("../svg/NA.svg");
 }
-.flag-icons.NC {
+
+.flag-icons.NC, .fi-nc {
   background-image: url("../svg/NC.svg");
 }
-.flag-icons.NE {
+
+.flag-icons.NE, .fi-ne {
   background-image: url("../svg/NE.svg");
 }
-.flag-icons.NF {
+
+.flag-icons.NF, .fi-nf {
   background-image: url("../svg/NF.svg");
 }
-.flag-icons.NG {
+
+.flag-icons.NG, .fi-ng {
   background-image: url("../svg/NG.svg");
 }
-.flag-icons.NI {
+
+.flag-icons.NI, .fi-ni {
   background-image: url("../svg/NI.svg");
 }
-.flag-icons.NL {
+
+.flag-icons.NL, .fi-nl {
   background-image: url("../svg/NL.svg");
 }
-.flag-icons.NO {
+
+.flag-icons.NO, .fi-no {
   background-image: url("../svg/NO.svg");
 }
-.flag-icons.NP {
+
+.flag-icons.NP, .fi-np {
   background-image: url("../svg/NP.svg");
 }
-.flag-icons.NR {
+
+.flag-icons.NR, .fi-nr {
   background-image: url("../svg/NR.svg");
 }
-.flag-icons.NU {
+
+.flag-icons.NU, .fi-nu {
   background-image: url("../svg/NU.svg");
 }
-.flag-icons.NZ {
+
+.flag-icons.NZ, .fi-nz {
   background-image: url("../svg/NZ.svg");
 }
-.flag-icons.OM {
+
+.flag-icons.OM, .fi-om {
   background-image: url("../svg/OM.svg");
 }
-.flag-icons.PA {
+
+.flag-icons.PA, .fi-pa {
   background-image: url("../svg/PA.svg");
 }
-.flag-icons.PE {
+
+.flag-icons.PE, .fi-pe {
   background-image: url("../svg/PE.svg");
 }
-.flag-icons.PF {
+
+.flag-icons.PF, .fi-pf {
   background-image: url("../svg/PF.svg");
 }
-.flag-icons.PG {
+
+.flag-icons.PG, .fi-pg {
   background-image: url("../svg/PG.svg");
 }
-.flag-icons.PH {
+
+.flag-icons.PH, .fi-ph {
   background-image: url("../svg/PH.svg");
 }
-.flag-icons.PK {
+
+.flag-icons.PK, .fi-pk {
   background-image: url("../svg/PK.svg");
 }
-.flag-icons.PL {
+
+.flag-icons.PL, .fi-pl {
   background-image: url("../svg/PL.svg");
 }
-.flag-icons.PM {
+
+.flag-icons.PM, .fi-pm {
   background-image: url("../svg/PM.svg");
 }
-.flag-icons.PN {
+
+.flag-icons.PN, .fi-pn {
   background-image: url("../svg/PN.svg");
 }
-.flag-icons.PR {
+
+.flag-icons.PR, .fi-pr {
   background-image: url("../svg/PR.svg");
 }
-.flag-icons.PS {
+
+.flag-icons.PS, .fi-ps {
   background-image: url("../svg/PS.svg");
 }
-.flag-icons.PT {
+
+.flag-icons.PT, .fi-pt {
   background-image: url("../svg/PT.svg");
 }
-.flag-icons.PW {
+
+.flag-icons.PW, .fi-pw {
   background-image: url("../svg/PW.svg");
 }
-.flag-icons.PY {
+
+.flag-icons.PY, .fi-py {
   background-image: url("../svg/PY.svg");
 }
-.flag-icons.QA {
+
+.flag-icons.QA, .fi-qa {
   background-image: url("../svg/QA.svg");
 }
-.flag-icons.RE {
+
+.flag-icons.RE, .fi-re {
   background-image: url("../svg/RE.svg");
 }
-.flag-icons.RO {
+
+.flag-icons.RO, .fi-ro {
   background-image: url("../svg/RO.svg");
 }
-.flag-icons.RS {
+
+.flag-icons.RS, .fi-rs {
   background-image: url("../svg/RS.svg");
 }
-.flag-icons.RU {
+
+.flag-icons.RU, .fi-ru {
   background-image: url("../svg/RU.svg");
 }
-.flag-icons.RW {
+
+.flag-icons.RW, .fi-rw {
   background-image: url("../svg/RW.svg");
 }
-.flag-icons.SA {
+
+.flag-icons.SA, .fi-sa {
   background-image: url("../svg/SA.svg");
 }
-.flag-icons.SB {
+
+.flag-icons.SB, .fi-sb {
   background-image: url("../svg/SB.svg");
 }
-.flag-icons.SC {
+
+.flag-icons.SC, .fi-sc {
   background-image: url("../svg/SC.svg");
 }
-.flag-icons.SD {
+
+.flag-icons.SD, .fi-sd {
   background-image: url("../svg/SD.svg");
 }
-.flag-icons.SE {
+
+.flag-icons.SE, .fi-se {
   background-image: url("../svg/SE.svg");
 }
-.flag-icons.SG {
+
+.flag-icons.SG, .fi-sg {
   background-image: url("../svg/SG.svg");
 }
-.flag-icons.SH {
+
+.flag-icons.SH, .fi-sh {
   background-image: url("../svg/SH.svg");
 }
-.flag-icons.SI {
+
+.flag-icons.SI, .fi-si {
   background-image: url("../svg/SI.svg");
 }
-.flag-icons.SJ {
+
+.flag-icons.SJ, .fi-sj {
   background-image: url("../svg/SJ.svg");
 }
-.flag-icons.SK {
+
+.flag-icons.SK, .fi-sk {
   background-image: url("../svg/SK.svg");
 }
-.flag-icons.SL {
+
+.flag-icons.SL, .fi-sl {
   background-image: url("../svg/SL.svg");
 }
-.flag-icons.SM {
+
+.flag-icons.SM, .fi-sm {
   background-image: url("../svg/SM.svg");
 }
-.flag-icons.SN {
+
+.flag-icons.SN, .fi-sn {
   background-image: url("../svg/SN.svg");
 }
-.flag-icons.SO {
+
+.flag-icons.SO, .fi-so {
   background-image: url("../svg/SO.svg");
 }
-.flag-icons.SR {
+
+.flag-icons.SR, .fi-sr {
   background-image: url("../svg/SR.svg");
 }
-.flag-icons.SS {
+
+.flag-icons.SS, .fi-ss {
   background-image: url("../svg/SS.svg");
 }
-.flag-icons.ST {
+
+.flag-icons.ST, .fi-st {
   background-image: url("../svg/ST.svg");
 }
-.flag-icons.SV {
+
+.flag-icons.SV, .fi-sv {
   background-image: url("../svg/SV.svg");
 }
-.flag-icons.SX {
+
+.flag-icons.SX, .fi-sx {
   background-image: url("../svg/SX.svg");
 }
-.flag-icons.SY {
+
+.flag-icons.SY, .fi-sy {
   background-image: url("../svg/SY.svg");
 }
-.flag-icons.SZ {
+
+.flag-icons.SZ, .fi-sz {
   background-image: url("../svg/SZ.svg");
 }
-.flag-icons.TC {
+
+.flag-icons.TC, .fi-tc {
   background-image: url("../svg/TC.svg");
 }
-.flag-icons.TD {
+
+.flag-icons.TD, .fi-td {
   background-image: url("../svg/TD.svg");
 }
-.flag-icons.TF {
+
+.flag-icons.TF, .fi-tf {
   background-image: url("../svg/TF.svg");
 }
-.flag-icons.TG {
+
+.flag-icons.TG, .fi-tg {
   background-image: url("../svg/TG.svg");
 }
-.flag-icons.TH {
+
+.flag-icons.TH, .fi-th {
   background-image: url("../svg/TH.svg");
 }
-.flag-icons.TJ {
+
+.flag-icons.TJ, .fi-tj {
   background-image: url("../svg/TJ.svg");
 }
-.flag-icons.TK {
+
+.flag-icons.TK, .fi-tk {
   background-image: url("../svg/TK.svg");
 }
-.flag-icons.TL {
+
+.flag-icons.TL, .fi-tl {
   background-image: url("../svg/TL.svg");
 }
-.flag-icons.TM {
+
+.flag-icons.TM, .fi-tm {
   background-image: url("../svg/TM.svg");
 }
-.flag-icons.TN {
+
+.flag-icons.TN, .fi-tn {
   background-image: url("../svg/TN.svg");
 }
-.flag-icons.TO {
+
+.flag-icons.TO, .fi-to {
   background-image: url("../svg/TO.svg");
 }
-.flag-icons.TR {
+
+.flag-icons.TR, .fi-tr {
   background-image: url("../svg/TR.svg");
 }
-.flag-icons.TT {
+
+.flag-icons.TT, .fi-tt {
   background-image: url("../svg/TT.svg");
 }
-.flag-icons.TV {
+
+.flag-icons.TV, .fi-tv {
   background-image: url("../svg/TV.svg");
 }
-.flag-icons.TW {
+
+.flag-icons.TW, .fi-tw {
   background-image: url("../svg/TW.svg");
 }
-.flag-icons.TZ {
+
+.flag-icons.TZ, .fi-tz {
   background-image: url("../svg/TZ.svg");
 }
-.flag-icons.UA {
+
+.flag-icons.UA, .fi-ua {
   background-image: url("../svg/UA.svg");
 }
-.flag-icons.UG {
+
+.flag-icons.UG, .fi-ug {
   background-image: url("../svg/UG.svg");
 }
-.flag-icons.UM {
+
+.flag-icons.UM, .fi-um {
   background-image: url("../svg/UM.svg");
 }
-.flag-icons.US {
+
+.flag-icons.US, .fi-us {
   background-image: url("../svg/US.svg");
 }
-.flag-icons.US-CA {
+
+.flag-icons.US-CA, .fi-us-ca {
   background-image: url("../svg/US-CA.svg");
 }
-.flag-icons.UY {
+
+.flag-icons.UY, .fi-uy {
   background-image: url("../svg/UY.svg");
 }
-.flag-icons.UZ {
+
+.flag-icons.UZ, .fi-uz {
   background-image: url("../svg/UZ.svg");
 }
-.flag-icons.VA {
+
+.flag-icons.VA, .fi-va {
   background-image: url("../svg/VA.svg");
 }
-.flag-icons.VC {
+
+.flag-icons.VC, .fi-vc {
   background-image: url("../svg/VC.svg");
 }
-.flag-icons.VE {
+
+.flag-icons.VE, .fi-ve {
   background-image: url("../svg/VE.svg");
 }
-.flag-icons.VG {
+
+.flag-icons.VG, .fi-vg {
   background-image: url("../svg/VG.svg");
 }
-.flag-icons.VI {
+
+.flag-icons.VI, .fi-vi {
   background-image: url("../svg/VI.svg");
 }
-.flag-icons.VN {
+
+.flag-icons.VN, .fi-vn {
   background-image: url("../svg/VN.svg");
 }
-.flag-icons.VU {
+
+.flag-icons.VU, .fi-vu {
   background-image: url("../svg/VU.svg");
 }
-.flag-icons.WF {
+
+.flag-icons.WF, .fi-wf {
   background-image: url("../svg/WF.svg");
 }
-.flag-icons.WS {
+
+.flag-icons.WS, .fi-ws {
   background-image: url("../svg/WS.svg");
 }
-.flag-icons.XK {
+
+.flag-icons.XK, .fi-xk {
   background-image: url("../svg/XK.svg");
 }
-.flag-icons.YE {
+
+.flag-icons.YE, .fi-ye {
   background-image: url("../svg/YE.svg");
 }
-.flag-icons.YT {
+
+.flag-icons.YT, .fi-yt {
   background-image: url("../svg/YT.svg");
 }
-.flag-icons.ZA {
+
+.flag-icons.ZA, .fi-za {
   background-image: url("../svg/ZA.svg");
 }
-.flag-icons.ZM {
+
+.flag-icons.ZM, .fi-zm {
   background-image: url("../svg/ZM.svg");
 }
-.flag-icons.ZW {
+
+.flag-icons.ZW, .fi-zw {
   background-image: url("../svg/ZW.svg");
 }
 

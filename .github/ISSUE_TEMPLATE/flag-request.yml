@@ -1,0 +1,47 @@
+name: Request a flag
+description: A flag is missing, wrong or out of date.
+title: "Flag: "
+labels: ["flag request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Search the [demo](https://yammadev.github.io/flag-icons/) first: the flag may already be there under another code.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - A missing flag
+        - A flag that looks wrong
+        - A wrong or outdated name
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code
+      description: ISO 3166-1 alpha-2 (e.g. `XK`) or ISO 3166-2 for subdivisions (e.g. `GB-ENG`).
+      placeholder: XK
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name in English
+      placeholder: Kosovo
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Official reference
+      description: A link that shows the correct flag or name (Wikipedia, government site, ISO).
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to send a pull request myself (see CONTRIBUTING.md).

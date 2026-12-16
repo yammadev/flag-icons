@@ -1,7 +1,11 @@
 // =============================================================================
 // flag-icons
-// Builds `.flag-icons` + one class per flag code (ISO 3166-1 alpha-2 and extras).
-// Markup: <i class="flag-icons CO"></i> · <span class="flag-icons square CO"></span>
+// Builds `.flag-icons` + one class per flag code (ISO 3166-1 alpha-2 and extras),
+// plus the lowercase alias `.fi` + `.fi-xx` unless $flag-icons-alias is false.
+//
+// Markup:
+//   <i class="flag-icons CO"></i>          <i class="fi fi-co"></i>
+//   <i class="flag-icons square CO"></i>   <i class="fi square fi-co"></i>
 // =============================================================================
 
 @forward "variables";
@@ -9,7 +13,13 @@
 @use "sass:string";
 @use "mixins";
 
-.#{$flag-icons-class} {
+// ".flag-icons" or ".flag-icons, .fi"
+$-base: ".#{$flag-icons-class}";
+@if $flag-icons-alias {
+  $-base: "#{$-base}, .#{$flag-icons-alias}";
+}
+
+#{$-base} {
   @include mixins.base;
 
   // Square box. The flag keeps its proportions (letterboxed).
@@ -27,10 +37,15 @@
   &::before {
     content: string.unquote('"\\00a0"');
   }
+}
 
-  @each $flag in $flag-icons-flags {
-    &.#{$flag} {
-      @include mixins.image($flag);
-    }
+// One rule per flag: ".flag-icons.CO" (and ".fi-co" when the alias is on).
+@each $flag in $flag-icons-flags {
+  $-selector: ".#{$flag-icons-class}.#{$flag}";
+  @if $flag-icons-alias {
+    $-selector: "#{$-selector}, .#{$flag-icons-alias}-#{string.to-lower-case($flag)}";
+  }
+  #{$-selector} {
+    @include mixins.image($flag);
   }
 }

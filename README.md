@@ -1,10 +1,10 @@
 # flag-icons <img src="png/CO@2x.png" width="21" height="15" alt="CO">
 
-A beautiful `svg` + `png` + `sass` + `css` collection of <!-- count -->264<!-- /count --> flags by [Yefferson Marín](https://github.com/yammadev).
+A beautiful `svg` + `png` + `sass` + `css` collection of <!-- count -->264<!-- /count --> flags.
 
 [![CI](https://github.com/yammadev/flag-icons/actions/workflows/ci.yml/badge.svg)](https://github.com/yammadev/flag-icons/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/@yammadev/flag-icons)](https://www.npmjs.com/package/@yammadev/flag-icons)
-[![jsDelivr](https://data.jsdelivr.com/v1/package/gh/yammadev/flag-icons/badge)](https://www.jsdelivr.com/package/gh/yammadev/flag-icons)
+[![jsDelivr](https://data.jsdelivr.com/v1/package/npm/@yammadev/flag-icons/badge)](https://www.jsdelivr.com/package/npm/@yammadev/flag-icons)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **[Live demo & search →](https://yammadev.github.io/flag-icons/)**
@@ -12,15 +12,27 @@ A beautiful `svg` + `png` + `sass` + `css` collection of <!-- count -->264<!-- /
 - Every [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country, plus England, Scotland, Wales, Northern Ireland, Shetland, California and 8 extras (continents, EU, World, Pride).
 - Optimized `svg`, and `png` at `1x`, `2x` and `3x`.
 - Plain CSS, or Sass with variables and mixins to ship only the flags you need.
-- `flags.json` with every code and name, for selects and pickers.
+- `flags.json` with every code and name, for selects and pickers, with TypeScript types.
+
+## Contents
+
+- [Install](#install)
+- [Usage](#usage): [size](#size), [lowercase classes](#lowercase-classes), [accessibility](#accessibility)
+- [Sass](#sass)
+- [JavaScript & TypeScript](#javascript--typescript)
+- [Upgrading](#upgrading)
+- [Development](#development)
+- [Reference](#reference): every flag and its code
 
 ## Install
 
-**CDN** (no install):
+**CDN** (no install). `@3` always serves the latest 3.x release, which never breaks your markup:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yammadev/flag-icons@3.1.0/css/flag-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yammadev/flag-icons@3/css/flag-icons.min.css">
 ```
+
+To pin an exact version instead, use for example `@3.2.0`.
 
 **npm**:
 
@@ -32,7 +44,7 @@ npm install @yammadev/flag-icons
 import '@yammadev/flag-icons/css/flag-icons.min.css';
 ```
 
-**Manual**: download the repository and copy the `css` and `svg` folders side by side into your project (the CSS loads the images from `../svg/`).
+**Manual**: download the [latest release](https://github.com/yammadev/flag-icons/releases/latest) and copy the `css` and `svg` folders side by side into your project (the CSS loads the images from `../svg/`).
 
 ```html
 <link rel="stylesheet" href="/css/flag-icons.min.css">
@@ -65,6 +77,33 @@ Or set the size directly:
 .flag-icons.square { width: 2em; }
 ```
 
+### Lowercase classes
+
+Every flag also has a short lowercase class, the convention used by other flag libraries. Both forms are identical and can be mixed:
+
+| Classic | Lowercase |
+| --- | --- |
+| `<i class="flag-icons CO"></i>` | `<i class="fi fi-co"></i>` |
+| `<i class="flag-icons square fill GB-ENG"></i>` | `<i class="fi square fill fi-gb-eng"></i>` |
+
+If your project already loads another library that uses `.fi`, turn the alias off with Sass (`$flag-icons-alias: false`) or rename it (`$flag-icons-alias: "flag"`).
+
+### Accessibility
+
+A flag is an empty element, so screen readers skip it. That is right when the country name is already written next to it. Hide it explicitly in that case:
+
+```html
+<i class="flag-icons CO" aria-hidden="true"></i> Colombia
+```
+
+When the flag is the only thing that tells which country it is, give it a role and a name:
+
+```html
+<i class="flag-icons CO" role="img" aria-label="Colombia"></i>
+```
+
+The [demo](https://yammadev.github.io/flag-icons/) copies the markup in this accessible form.
+
 ## Sass
 
 Configure the library with the module system:
@@ -91,6 +130,7 @@ Use a flag on your own selectors without the generated classes:
 | `$flag-icons-path` | `"../svg"` | Folder of the `.svg` files, relative to the compiled CSS. |
 | `$flag-icons-flags` | all | List of codes that get a class. |
 | `$flag-icons-class` | `"flag-icons"` | Base class name. |
+| `$flag-icons-alias` | `"fi"` | Prefix of the [lowercase classes](#lowercase-classes) (`fi`, `fi-co`). `false` leaves them out. |
 | `$flag-icons-height` | `1em` | Default height. |
 | `$flag-icons-ratio` | `4/3` | Width / height of the rectangle. |
 
@@ -101,18 +141,46 @@ $flag-icons-path: "/assets/flags";
 @import "flag-icons/sass/flag-icons";
 ```
 
-## JavaScript data
+## JavaScript & TypeScript
 
 `flags.json` (the package `main`) lists every flag:
 
 ```js
 import flags from '@yammadev/flag-icons' with { type: 'json' };
 // { extras: [{ code: 'CAF', name: 'Africa' }, …], countries: [{ code: 'AD', name: 'Andorra' }, …] }
+
+const options = flags.countries.map((f) => `<option value="${f.code}">${f.name}</option>`);
 ```
 
-## Upgrading from 3.0
+The package includes TypeScript types, so editors autocomplete the codes and flag mistakes before you run anything:
 
-Nothing to change: same files, same paths and same classes. The CSS now also works on elements other than `<i>` and `<span>`, and it no longer uses an element in the selector, so your own `.flag-icons { … }` rules override it without `!important`.
+```ts
+import type { FlagCode } from '@yammadev/flag-icons';
+
+function flag(code: FlagCode) {
+  return `<i class="flag-icons ${code}"></i>`;
+}
+
+flag('CO');   // ✅
+flag('COL');  // ❌ error: "COL" is not a flag code
+flag('co');   // ❌ error: codes are uppercase
+```
+
+| Type | Description |
+| --- | --- |
+| `FlagCode` | Any flag code: `'CO'`, `'GB-ENG'`, `'EU'`, … |
+| `CountryCode` | Country and subdivision codes only. |
+| `ExtraCode` | Continents, EU, World and Pride. |
+| `FlagAliasClass` | Lowercase class: `'fi-co'`, `'fi-gb-eng'`, … |
+| `Flag<Code>` | One entry of `flags.json`: `{ code, name }`. |
+
+They work with every TypeScript module setting (`bundler`, `node16`/`nodenext` and CommonJS).
+
+## Upgrading
+
+**From 3.1:** nothing to change. 3.2 adds the [lowercase classes](#lowercase-classes) and TypeScript types; everything else is the same. The compiled CSS is about 2 KB larger because of the new classes; if you build with Sass and don't use them, set `$flag-icons-alias: false`.
+
+**From 3.0:** nothing to change either: same files, same paths and same classes. The CSS now also works on elements other than `<i>` and `<span>`, and it no longer uses an element in the selector, so your own `.flag-icons { … }` rules override it without `!important`.
 
 ## Development
 
@@ -120,17 +188,11 @@ Requires [Node.js](https://nodejs.org/) 20.19 or newer.
 
 ```sh
 npm install
-npm run build    # flags.json -> Sass lists + README reference, then Sass -> css/
-npm test         # checks files, classes, Sass APIs and backwards compatibility
+npm run build    # flags.json -> Sass lists, TypeScript types and README reference, then Sass -> css/
+npm test         # checks files, classes, Sass APIs, TypeScript types and backwards compatibility
 ```
 
-To add a flag:
-
-1. Put `CODE.svg` in `svg/` (21×15, same style as the others).
-2. Add `{ "code": "CODE", "name": "…" }` to `flags.json`.
-3. Run `npm run assets` (optimizes the svg and renders the missing png) and `npm run build`.
-
-Issues and pull requests are more than welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to add a flag or send a change. Issues and pull requests are more than welcome.
 
 ## Credits & license
 

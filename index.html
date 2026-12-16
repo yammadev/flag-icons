@@ -25,6 +25,7 @@
     .links a { color: var(--accent); margin-right: 16px; }
     .toolbar { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
     .toolbar > div { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+    select { padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); font: inherit; }
     input[type=search] { flex: 1 1 240px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
     label { color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
     main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 64px; }
@@ -44,7 +45,7 @@
   <header>
     <h1><i class="flag-icons CO"></i> flag-icons</h1>
     <p>A beautiful svg + png + sass + css collection of <strong id="total">264</strong> flags. Click a flag to copy its markup.</p>
-    <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yammadev/flag-icons@3.1.0/css/flag-icons.min.css"&gt;
+    <pre><code>&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yammadev/flag-icons@3/css/flag-icons.min.css"&gt;
 
 &lt;i class="flag-icons CO"&gt;&lt;/i&gt;</code></pre>
     <div class="links"><a href="https://github.com/yammadev/flag-icons">GitHub</a><a href="https://github.com/yammadev/flag-icons#readme">Docs</a><a href="https://www.npmjs.com/package/@yammadev/flag-icons">npm</a></div>
@@ -52,6 +53,10 @@
 
   <div class="toolbar"><div>
     <input id="q" type="search" placeholder="Search by name or code…" autocomplete="off" aria-label="Search flags">
+    <label>classes <select id="style" aria-label="Class style">
+      <option value="classic">flag-icons CO</option>
+      <option value="alias">fi fi-co</option>
+    </select></label>
     <label><input id="square" type="checkbox"> square</label>
     <label><input id="fill" type="checkbox"> fill</label>
     <label>size <input id="size" type="range" min="16" max="64" value="28"></label>
@@ -66,14 +71,16 @@
 
     function render() {
       const q = $('q').value.trim().toLowerCase();
-      const mods = ['flag-icons', $('square').checked && 'square', $('fill').checked && 'fill'].filter(Boolean).join(' ');
+      const alias = $('style').value === 'alias';
+      const mods = [alias ? 'fi' : 'flag-icons', $('square').checked && 'square', $('fill').checked && 'fill'].filter(Boolean).join(' ');
+      const cls = (code) => `${mods} ${alias ? 'fi-' + code.toLowerCase() : code}`;
       document.documentElement.style.setProperty('--size', $('size').value + 'px');
       const match = (f) => !q || f.code.toLowerCase().includes(q) || f.name.toLowerCase().includes(q);
       const section = (title, list) => {
         const items = list.filter(match);
         if (!items.length) return '';
         return `<h2>${title} · ${items.length}</h2><div class="grid">${items.map((f) =>
-          `<button class="flag" data-code="${f.code}" title="Copy markup"><i class="${mods} ${f.code}"></i><code>${f.code}</code><span class="name">${f.name}</span></button>`
+          `<button class="flag" data-markup='${markup(cls(f.code), f.name)}' title="Copy markup"><i class="${cls(f.code)}" aria-hidden="true"></i><code>${f.code}</code><span class="name">${f.name}</span></button>`
         ).join('')}</div>`;
       };
       const html = section('Countries', data.countries) + section('Extras', data.extras);
@@ -83,7 +90,7 @@
     $('list').addEventListener('click', async (e) => {
       const btn = e.target.closest('button.flag');
       if (!btn) return;
-      const markup = btn.querySelector('i').outerHTML;
+      const markup = btn.dataset.markup;
       try { await navigator.clipboard.writeText(markup); toast('Copied ' + markup); }
       catch { toast(markup); }
     });
@@ -96,7 +103,12 @@
       timer = setTimeout(() => $('toast').classList.remove('show'), 1600);
     }
 
-    ['q', 'square', 'fill', 'size'].forEach((id) => $(id).addEventListener('input', render));
+    // Copied markup is accessible: screen readers announce the country name.
+    function markup(classes, name) {
+      return `<i class="${classes}" role="img" aria-label="${name.replace(/"/g, '&quot;').replace(/'/g, '&#39;')}"></i>`;
+    }
+
+    ['q', 'style', 'square', 'fill', 'size'].forEach((id) => $(id).addEventListener('input', render));
 
     fetch('flags.json').then((r) => r.json()).then((json) => {
       data = json;

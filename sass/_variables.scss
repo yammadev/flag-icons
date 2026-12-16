@@ -27,6 +27,11 @@ $flag-icons-flags: list.join($flag-icons-extras, $flag-icons-countries, comma) !
 // Base class name used in markup: <i class="flag-icons CO"></i>
 $flag-icons-class: "flag-icons" !default;
 
+// Short lowercase alias, the convention used by other flag libraries:
+//   <i class="fi fi-co"></i>   (same as <i class="flag-icons CO"></i>)
+// Set to false to leave the alias classes out of the CSS.
+$flag-icons-alias: "fi" !default;
+
 // Default box size. Flags are 4:3 rectangles unless `.square` is added.
 $flag-icons-height: 1em !default;
 $flag-icons-ratio: math.div(4, 3) !default;
