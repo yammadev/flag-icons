@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## [3.1.2] - 2026-12-15
+
+Development tooling only: the published CSS, SVG and PNG files are unchanged.
+
+### Security
+- Force `css-what` 8.1.0 (used by SVGO at build time) to fix CVE-2026-141401 / GHSA-4x64-245j-54h4 and two related advisories. SVGO output is byte-for-byte identical.
+- Update `semver` and `ws` (development dependencies) to patched versions.
+
+### Changed
+- Development requires Node.js 20.19 or newer (Node 18 is end-of-life). CI runs on Node 20, 22 and 24.
+- GitHub Actions updated to `actions/checkout@v5` and `actions/setup-node@v5`.
+
 ## [3.1.1] - 2026-10-22
 
 ### Changed
@@ -79,6 +91,7 @@ Fully backwards compatible with 3.0.0: same files, paths and classes.
 ### Added
 - `svg` flags, `sass` boilerplate and `css` libraries.
 
+[3.1.2]: https://github.com/yammadev/flag-icons/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/yammadev/flag-icons/compare/v3.1.0...v3.1.1
 [3.1.0]: https://github.com/yammadev/flag-icons/compare/v3.0.0...v3.1.0
 [3.0.0]: https://github.com/yammadev/flag-icons/releases/tag/v3.0.0

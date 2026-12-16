@@ -116,7 +116,7 @@ Nothing to change: same files, same paths and same classes. The CSS now also wor
 
 ## Development
 
-Requires [Node.js](https://nodejs.org/) 18 or newer.
+Requires [Node.js](https://nodejs.org/) 20.19 or newer.
 
 ```sh
 npm install
