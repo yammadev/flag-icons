@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- README: banner, quick start and a summary of what the library offers.
+- Demo: preview image when the link is shared.
+
 ## [3.2.1] - 2026-12-23
 
 Artwork fixes after checking all 264 flags. Same codes, classes and files.

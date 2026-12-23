@@ -31,6 +31,7 @@ npm test
 | `flags.d.ts` | TypeScript types | `npm run generate` |
 | `README.md` → *Reference* | Table of every flag | `npm run generate` |
 | `css/` | Compiled CSS | `npm run build` |
+| `.github/banner.png` | Image at the top of the README | `npm run banner` |
 | `scripts/` | Build scripts | You |
 | `test/` | Tests (`node --test`) | You |
 

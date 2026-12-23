@@ -19,6 +19,7 @@
     "build": "npm run generate && node scripts/build.mjs",
     "svg": "node scripts/svg.mjs",
     "png": "node scripts/png.mjs",
+    "banner": "node scripts/banner.mjs",
     "assets": "npm run svg && npm run png",
     "test": "node --test",
     "prepublishOnly": "npm run build && npm test"
