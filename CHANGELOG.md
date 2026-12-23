@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
+## [3.2.1] - 2026-12-23
+
+Artwork fixes after checking all 264 flags. Same codes, classes and files.
+
+### Changed
+- Flags that changed officially: `SY` (Syria, 2025), `MQ` (Martinique, 2023) and `MR` (Mauritania, 2017).
+
+### Fixed
+- `SB` (Solomon Islands): the yellow stripe is diagonal, not horizontal.
+- `ZW` (Zimbabwe): added the missing red stripes.
+- `LGBT` (Pride): added the missing violet stripe.
+- `VE` (Venezuela): eight stars instead of five.
+- `UZ` (Uzbekistan): added the thin red lines.
+- `BT` (Bhutan), `BN` (Brunei) and `LI` (Liechtenstein): added the missing dragon, emblem and crown.
+- `AQ` (Antarctica): more accurate outline.
+- README: the legacy Sass `@import` example used a path that does not exist in the npm package.
+- The release zip now includes `flags.d.ts` and `CHANGELOG.md`.
+
+### Security
+- Force patched `domutils` and `parse5` (development tools only, not part of the published package).
+
 ## [3.2.0] - 2026-12-16
 
 Backwards compatible with 3.x: every existing class, file and path keeps working.
@@ -109,6 +130,7 @@ Fully backwards compatible with 3.0.0: same files, paths and classes.
 ### Added
 - `svg` flags, `sass` boilerplate and `css` libraries.
 
+[3.2.1]: https://github.com/yammadev/flag-icons/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/yammadev/flag-icons/compare/v3.1.2...v3.2.0
 [3.1.2]: https://github.com/yammadev/flag-icons/compare/v3.1.1...v3.1.2
 [3.1.1]: https://github.com/yammadev/flag-icons/compare/v3.1.0...v3.1.1

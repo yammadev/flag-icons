@@ -1,6 +1,6 @@
 {
   "name": "@yammadev/flag-icons",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "description": "A beautiful svg + png + sass + css collection of 264 flags.",
   "main": "flags.json",
   "types": "flags.d.ts",
@@ -63,6 +63,8 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.0",
+    "parse5": "^8.1.1"
   }
 }

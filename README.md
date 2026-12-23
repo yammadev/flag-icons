@@ -138,7 +138,7 @@ The classic `@import` keeps working (variables first, then the import):
 
 ```scss
 $flag-icons-path: "/assets/flags";
-@import "flag-icons/sass/flag-icons";
+@import "@yammadev/flag-icons/sass/flag-icons";
 ```
 
 ## JavaScript & TypeScript
@@ -196,7 +196,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to add a flag or send a change. Issues an
 
 ## Credits & license
 
-Flag artwork is based on [madebybowtie/FlagKit](https://github.com/madebybowtie/FlagKit) (MIT). `AQ` and `EH` were drawn for this project in the same style.
+Flag artwork is based on [madebybowtie/FlagKit](https://github.com/madebybowtie/FlagKit) (MIT). `EH` and the flags updated in 3.2.1 were drawn for this project in the same style. The silhouettes in `AQ`, `BN` and `BT` are simplified from [lipis/flag-icons](https://github.com/lipis/flag-icons) (MIT).
 
 Released under the [MIT license](LICENSE). See the [changelog](CHANGELOG.md) for release notes.
 
