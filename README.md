@@ -1,4 +1,6 @@
-# flag-icons <img src="png/CO@2x.png" width="21" height="15" alt="CO">
+# flag-icons
+
+[![flag-icons: 264 flags in SVG, PNG, CSS, Sass and TypeScript](.github/banner.png)](https://yammadev.github.io/flag-icons/)
 
 A beautiful `svg` + `png` + `sass` + `css` collection of <!-- count -->264<!-- /count --> flags.
 
@@ -9,10 +11,20 @@ A beautiful `svg` + `png` + `sass` + `css` collection of <!-- count -->264<!-- /
 
 **[Live demo & search →](https://yammadev.github.io/flag-icons/)**
 
-- Every [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country, plus England, Scotland, Wales, Northern Ireland, Shetland, California and 8 extras (continents, EU, World, Pride).
-- Optimized `svg`, and `png` at `1x`, `2x` and `3x`.
-- Plain CSS, or Sass with variables and mixins to ship only the flags you need.
-- `flags.json` with every code and name, for selects and pickers, with TypeScript types.
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yammadev/flag-icons@3/css/flag-icons.min.css">
+
+<i class="flag-icons CO"></i>
+```
+
+## Why flag-icons?
+
+- **Drawn for small sizes.** Simplified emblems and a soft gradient keep every flag recognizable at icon size, in one consistent style.
+- **SVG and PNG.** Optimized `svg`, plus ready-made `png` at `1x`, `2x` and `3x` for emails, native apps and anywhere `svg` is not an option.
+- **Light.** The minified CSS is under 3 KB gzipped, and the browser only downloads the flags you show. No dependencies, no JavaScript.
+- **Complete.** Every [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) country, plus England, Scotland, Wales, Northern Ireland, Shetland, California and 8 extras (continents, EU, World, Pride).
+- **Made for code.** Sass variables and mixins to ship only the flags you need, and `flags.json` with every code and name, typed for TypeScript.
+- **Stable.** Every 3.x release is tested against the markup of 3.0.
 
 ## Contents
 
