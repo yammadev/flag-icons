@@ -3,11 +3,11 @@
 // Every variable is !default, so it can be overridden either way:
 //
 //   // Module system (recommended)
-//   @use "flag-icons/sass/flag-icons" with ($flag-icons-path: "/assets/flags");
+//   @use "@yammadev/flag-icons/sass/flag-icons" with ($flag-icons-path: "/assets/flags");
 //
 //   // Legacy @import (still supported)
 //   $flag-icons-path: "/assets/flags";
-//   @import "flag-icons/sass/flag-icons";
+//   @import "@yammadev/flag-icons/sass/flag-icons";
 // =============================================================================
 
 @use "sass:list";
